@@ -2,16 +2,40 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moonstar</title>
 <style>
-body{background:#0b1026;color:white;text-align:center;font-family:Arial;padding-top:100px}
-h1{font-size:50px}
+body{margin:0;font-family:sans-serif;color:white;text-align:center;background:linear-gradient(#2b1055,#7597de);min-height:100vh}
+h1{margin:20px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:30px 20px;max-width:450px;margin:auto}
+.seat{cursor:pointer}
+.mic{width:75px;height:75px;margin:auto;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:35px}
+.seat.taken .mic{background:#ffd700;border-color:white}
+.name{margin-top:8px;font-size:14px}
+button{background:#00c853;color:white;border:0;padding:15px 30px;border-radius:30px;font-size:18px;margin:10px}
 </style>
 </head>
 <body>
 <h1>🌙 Moonstar</h1>
-<p>أهلا وسهلا في موقعي</p>
-`<p>الوكيل عميد والله لقص عصبك 😂
+<p>كبوس على مايك واقعد عليه</p>
+<div class="grid" id="grid"></div>
+<button onclick="location.href='https://meet.jit.si/Moonstar511'">🎤 ادخل الصوت</button>
+<script>
+for(let i=1;i<=9;i++){
+  let d=document.createElement('div');
+  d.className='seat';
+  d.innerHTML='<div class="mic">🎤</div><div class="name">مايك '+i+'</div>';
+  d.onclick=function(){
+    if(d.classList.contains('taken')){
+      d.classList.remove('taken');
+      d.querySelector('.name').textContent='مايك '+i;
+    }else{
+      let n=prompt('شو اسمك؟');
+      if(n){d.classList.add('taken');d.querySelector('.name').textContent=n;}
+    }
+  };
+  document.getElementById('grid').appendChild(d);
+}
+</script>
 </body>
 </html>
